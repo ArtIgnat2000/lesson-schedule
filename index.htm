@@ -1,0 +1,446 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Расписание 2025–2026</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #ff6b00, #e74c3c, #3498db);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .decor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .triangle {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 100px solid #e74c3c;
+      opacity: 0.6;
+    }
+
+    .triangle:nth-child(1) { top: 0; left: 0; transform: rotate(45deg); }
+    .triangle:nth-child(2) { top: 0; right: 0; transform: rotate(-45deg); }
+    .triangle:nth-child(3) { bottom: 0; left: 0; transform: rotate(135deg); }
+    .triangle:nth-child(4) { bottom: 0; right: 0; transform: rotate(-135deg); }
+
+    .calendar-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .month {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .month-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .month-title.september { background: linear-gradient(90deg, #ff6b00, #e74c3c); }
+    .month-title.october { background: linear-gradient(90deg, #3498db, #2ecc71); }
+    .month-title.november { background: linear-gradient(90deg, #e74c3c, #f1c40f); }
+    .month-title.december { background: linear-gradient(90deg, #e67e22, #c0392b); }
+    .month-title.january { background: linear-gradient(90deg, #9b59b6, #3498db); }
+    .month-title.february { background: linear-gradient(90deg, #e74c3c, #8e44ad); }
+    .month-title.march { background: linear-gradient(90deg, #2ecc71, #3498db); }
+    .month-title.april { background: linear-gradient(90deg, #f1c40f, #e67e22); }
+    .month-title.may { background: linear-gradient(90deg, #e74c3c, #9b59b6); }
+    .month-title.june { background: linear-gradient(90deg, #3498db, #2ecc71); }
+    .month-title.july { background: linear-gradient(90deg, #e67e22, #f1c40f); }
+    .month-title.august { background: linear-gradient(90deg, #9b59b6, #3498db); }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-weight: bold;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .weekday {
+      padding: 8px;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .day {
+      padding: 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .day:hover {
+      background-color: #f0f0f0;
+    }
+
+    .day.holiday {
+      background-color: #a3d06d;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .day.weekend {
+      color: #d32f2f;
+    }
+
+    .day.vacation {
+      background-color: #fff380;
+      color: #000;
+    }
+
+    .day.end-of-year {
+      background-color: #ffc0cb;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .note {
+      font-size: 0.7rem;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="decor">
+      <div class="triangle"></div>
+      <div class="triangle"></div>
+      <div class="triangle"></div>
+      <div class="triangle"></div>
+    </div>
+    <h1>2025–2026</h1>
+  </header>
+
+  <!-- Calendar -->
+  <div class="calendar-container">
+
+    <!-- Сентябрь -->
+    <div class="month">
+      <div class="month-title september">СЕНТЯБРЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day holiday">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div>
+      </div>
+      <div class="note">01.09 — День начала школьного года</div>
+    </div>
+
+    <!-- Октябрь -->
+    <div class="month">
+      <div class="month-title october">ОКТЯБРЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+      </div>
+      <div class="note">27.10–02.11 — Осенние каникулы</div>
+    </div>
+
+    <!-- Ноябрь -->
+    <div class="month">
+      <div class="month-title november">НОЯБРЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day vacation">22</div><div class="day vacation">23</div><div class="day vacation">24</div><div class="day vacation">25</div><div class="day vacation">26</div><div class="day vacation">27</div><div class="day vacation">28</div>
+        <div class="day">29</div><div class="day">30</div>
+      </div>
+      <div class="note">12.11 — День общественного признания труда</div>
+    </div>
+
+    <!-- Декабрь -->
+    <div class="month">
+      <div class="month-title december">ДЕКАБРЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day vacation">29</div><div class="day vacation">30</div><div class="day vacation">31</div>
+      </div>
+      <div class="note">29.12–11.01 — Зимние каникулы</div>
+    </div>
+
+    <!-- Январь -->
+    <div class="month">
+      <div class="month-title january">ЯНВАРЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+      </div>
+    </div>
+
+    <!-- Февраль -->
+    <div class="month">
+      <div class="month-title february">ФЕВРАЛЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+      </div>
+      <div class="note">16–22.02 — Дополнительные выходные дни</div>
+    </div>
+
+    <!-- Март -->
+    <div class="month">
+      <div class="month-title march">МАРТ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+      </div>
+    </div>
+
+    <!-- Апрель -->
+    <div class="month">
+      <div class="month-title april">АПРЕЛЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div>
+      </div>
+      <div class="note">30.03–02.04 — Весенние каникулы</div>
+    </div>
+
+    <!-- Май -->
+    <div class="month">
+      <div class="month-title may">МАЙ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day end-of-year">23</div><div class="day">24</div><div class="day">25</div><div class="day end-of-year">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+      </div>
+      <div class="note">22.05–26.05 — Окончание учебного года для 1–4 классов<br>26.05–31.05 — Окончание учебного года для 5–11 классов</div>
+    </div>
+
+    <!-- Июнь -->
+    <div class="month">
+      <div class="month-title june">ИЮНЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div>
+      </div>
+    </div>
+
+    <!-- Июль -->
+    <div class="month">
+      <div class="month-title july">ИЮЛЬ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+      </div>
+      <div class="note">27.07–31.07 — Летние каникулы</div>
+    </div>
+
+    <!-- Август -->
+    <div class="month">
+      <div class="month-title august">АВГУСТ</div>
+      <div class="weekdays">
+        <div class="weekday">Пн</div>
+        <div class="weekday">Вт</div>
+        <div class="weekday">Ср</div>
+        <div class="weekday">Чт</div>
+        <div class="weekday">Пт</div>
+        <div class="weekday">Сб</div>
+        <div class="weekday">Вс</div>
+      </div>
+      <div class="days">
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day weekend">6</div><div class="day weekend">7</div>
+        <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day weekend">13</div><div class="day weekend">14</div>
+        <div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day weekend">20</div><div class="day weekend">21</div>
+        <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day weekend">27</div><div class="day weekend">28</div>
+        <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2025–2026 Расписание учебного года. Все права защищены.</p>
+  </footer>
+
+</body>
+</html>
+```
